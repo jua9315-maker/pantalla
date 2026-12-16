@@ -507,7 +507,7 @@ jobs:
       - name: Build installer
         shell: pwsh
         run: |
-          $version = $env:VERSION -replace '^v', ''
+          $version = $env:VERSION -replace '^v\.?', ''
           $outputFileName = "ScreenX-Setup-v$version"
           $buildDir = 'release/work/build-win64/dist'
           $serverPath = 'release/work/build-server/server/scrcpy-server'
@@ -522,7 +522,7 @@ jobs:
             throw "Inno Setup compiler was not found at $iscc"
           }
           New-Item -ItemType Directory -Force 'release/output' | Out-Null
-          & $iscc "--output-filename=$outputFileName" "/DAppVersion=`"$version`"" 'release/ScreenX.iss'
+          & $iscc "-f$outputFileName" "/DAppVersion=`"$version`"" 'release/ScreenX.iss'
           if ($LASTEXITCODE -ne 0) {
             throw "Inno Setup failed with exit code $LASTEXITCODE"
           }
